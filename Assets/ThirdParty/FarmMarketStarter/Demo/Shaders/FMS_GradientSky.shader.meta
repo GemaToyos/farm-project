@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: d56ba39fc08969d479c3ee93ffe06e05
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 420354
+  packageName: Farm Market Starter Lite - Free Low Poly Veggies
+  packageVersion: 1.0
+  assetPath: Assets/FarmMarketStarter/Demo/Shaders/FMS_GradientSky.shader
+  uploadId: 1026970
