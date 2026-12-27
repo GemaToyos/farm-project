@@ -1,10 +1,5 @@
 fileFormatVersion: 2
 guid: e1aa6649d55096142a3a2b7bd9054292
-PrefabImporter:
-  externalObjects: {}
-  userData: 
-  assetBundleName: 
-  assetBundleVariant: 
 AssetOrigin:
   serializedVersion: 1
   productId: 395214
@@ -12,3 +7,8 @@ AssetOrigin:
   packageVersion: 1.0
   assetPath: Assets/The Higalina Vault/Trees/prefabs/shadow/tree_medium_s_07.prefab
   uploadId: 958712
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
