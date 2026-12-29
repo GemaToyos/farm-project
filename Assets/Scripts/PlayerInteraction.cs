@@ -8,6 +8,7 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private TMP_Text interactionPrompt;
     [SerializeField] private FarmMenuController farmMenu;
     [SerializeField] private DayCycleManager dayCycleManager;
+    [SerializeField] private ShippingMenuController shippingMenu;
 
     private InteractableObject nearbyObject;
 
@@ -35,6 +36,10 @@ public class PlayerInteraction : MonoBehaviour
             else if (nearbyObject.OpensFarmMenu)
             {
                 farmMenu.OpenMenu();
+            }
+            else if (nearbyObject.OpensShippingMenu)
+            {
+                shippingMenu.OpenMenu();
             }
             else
             {
