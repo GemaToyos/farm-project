@@ -149,3 +149,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractableObject
   interactionMessage: Retirar hierba
+  destroyOnInteract: 1
+  opensFarmMenu: 0
+  isSleepPoint: 0
+  opensShippingMenu: 0
+  energyCost: 5

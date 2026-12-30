@@ -166,6 +166,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractableObject
   interactionMessage: Talar Arbol
+  destroyOnInteract: 1
+  opensFarmMenu: 0
+  isSleepPoint: 0
+  opensShippingMenu: 0
+  energyCost: 20
 --- !u!1 &4143690278479310147
 GameObject:
   m_ObjectHideFlags: 0

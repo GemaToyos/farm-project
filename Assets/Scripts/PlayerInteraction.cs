@@ -9,6 +9,7 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private FarmMenuController farmMenu;
     [SerializeField] private DayCycleManager dayCycleManager;
     [SerializeField] private ShippingMenuController shippingMenu;
+    [SerializeField] private EnergyManager energyManager;
 
     private InteractableObject nearbyObject;
 
@@ -43,8 +44,15 @@ public class PlayerInteraction : MonoBehaviour
             }
             else
             {
-                nearbyObject.Interact();
-                nearbyObject = null;
+                if (energyManager.TryConsumeEnergy(nearbyObject.EnergyCost))
+                {
+                    nearbyObject.Interact();
+                    nearbyObject = null;
+                }
+                else
+                {
+                    Debug.Log("No tienes energía suficiente.");
+                }
             }
 
             interactionPrompt.gameObject.SetActive(false);

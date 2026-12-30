@@ -36,6 +36,9 @@ public class DayCycleManager : MonoBehaviour
     [Header("HUD")]
     [SerializeField] private GameObject hudPanel;
 
+    [Header("Energy")]
+    [SerializeField] private EnergyManager energyManager;
+
     private const int maxDay = 30;
 
     private int currentDay = 1;
@@ -60,7 +63,8 @@ public class DayCycleManager : MonoBehaviour
         if (!waitingForContinue || Keyboard.current == null)
             return;
 
-        if (Keyboard.current.enterKey.wasPressedThisFrame)
+        if (Keyboard.current.enterKey.wasPressedThisFrame &&
+            currentDay < maxDay)
         {
             StartCoroutine(ContinueToNextDay());
         }
@@ -92,24 +96,35 @@ public class DayCycleManager : MonoBehaviour
         StartCoroutine(ShowDaySummary());
     }
 
-    private void UpdateDaySummary()
-    {
-        dateText.text = currentSeason + " · Día " + currentDay;
+        private void UpdateDaySummary()
+        {
+            dateText.text = currentSeason + " · Día " + currentDay;
 
-        tomatoesSoldText.text =
-            "Tomates vendidos: " + inventoryManager.LastSoldTomatoes;
+            tomatoesSoldText.text =
+                "Tomates vendidos: " + inventoryManager.LastSoldTomatoes;
 
-        carrotsSoldText.text =
-            "Zanahorias vendidas: " + inventoryManager.LastSoldCarrots;
+            carrotsSoldText.text =
+                "Zanahorias vendidas: " + inventoryManager.LastSoldCarrots;
 
-        earningsText.text =
-            "Ganancias: " + inventoryManager.LastEarnings + " monedas";
+            earningsText.text =
+                "Ganancias: " + inventoryManager.LastEarnings + " monedas";
 
-        totalMoneyText.text =
-            "Dinero total: " + inventoryManager.Money + " monedas";
+            totalMoneyText.text =
+                "Dinero total: " + inventoryManager.Money + " monedas";
 
-        continueText.text = "Pulsa ENTER para continuar";
-    }
+            if (currentDay >= maxDay)
+            {
+                    continueText.text =
+                    "¡ENHORABUENA! Has completado Harvestbound.\n\n" +
+                    "Has conseguido ganar " +
+                    inventoryManager.Money +
+                    " monedas.";
+            }
+            else
+            {
+                continueText.text = "Pulsa ENTER para continuar";
+            }
+        }
 
     private IEnumerator ShowDaySummary()
     {
@@ -157,9 +172,12 @@ public class DayCycleManager : MonoBehaviour
 
         UpdateCalendar();
 
+        
         UpdateMoney();
 
         hudPanel.SetActive(true);
+
+        energyManager.RestoreEnergy();
 
         playerController.SetMovementLocked(false);
     }
